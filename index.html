@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correspondances de la maison Lacoudrais (1790) — Répertoire, AD Calvados 9E12 10</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --border: #d9d3c7;
+      --ink: #23201b;
+      --muted: #665f54;
+      --accent: #2c4a6e;
+      --accent-soft: #e8eef4;
+      --link: #1f5386;
+      --unclear-bg: #fff4d6;
+      --unclear-border: #d9a441;
+      --del-bg: #f2ebe9;
+      --hover-bg: #faf7f0;
+      /* Distinction visuelle Notes IA vs Notes de l'éditeur */
+      --ia-bg: #e8eef4;
+      --ia-border: #8ba3bc;
+      --ia-text: #24405f;
+      --ed-bg: #fdf1e4;
+      --ed-border: #c98a4b;
+      --ed-text: #7d4414;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: block;
+      background: #f0ece3;
+    }
+
+    @media (max-width: 720px) {
+      .map-frame {
+        height: 380px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.48;
+      padding: 1.5rem;
+    }
+
+    header,
+    nav,
+    main,
+    footer {
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    header {
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.9rem;
+    }
+
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin: 0 0 0.7rem;
+      color: var(--accent);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 0.35rem;
+    }
+
+    .meta-bar strong {
+      color: var(--ink);
+    }
+
+    .intro {
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin: 0.45rem 0 0;
+      max-width: 92ch;
+    }
+
+    /* Navigation par onglets alphabétiques (A–Y) */
+    .alpha-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .alpha-nav-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .alpha-nav-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .alpha-nav-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .alpha-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .alpha-tab {
+      min-width: 2.05rem;
+      height: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .alpha-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .alpha-tab.pending {
+      background: #f5f2eb;
+      color: #8a8275;
+      border-style: dashed;
+    }
+
+    .alpha-tab.pending:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-notice {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 3px;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .tab-notice.visible {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .tab-notice button {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Barre d'outils et légende */
+    .toolbar {
+      margin-bottom: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .stats {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .toggle {
+      font-size: 0.85rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .badge-unclear {
+      background: var(--unclear-bg);
+      border-bottom: 1px dashed var(--unclear-border);
+      padding: 0 0.25rem;
+      color: var(--ink);
+    }
+
+    .badge-del {
+      background: var(--del-bg);
+      text-decoration: line-through;
+      color: #6e3b3b;
+      padding: 0 0.25rem;
+    }
+
+    .badge-link {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    .badge-ia-sample,
+    .badge-ed-sample {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.05rem 0.4rem;
+      border-radius: 999px;
+      vertical-align: baseline;
+    }
+
+    .badge-ia-sample {
+      background: var(--ia-bg);
+      border: 1px solid var(--ia-border);
+      color: var(--ia-text);
+    }
+
+    .badge-ed-sample {
+      background: var(--ed-bg);
+      border: 1px solid var(--ed-border);
+      color: var(--ed-text);
+    }
+
+    main.hide-ratures tr.raturee {
+      display: none;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #f0ece3;
+    }
+
+    th.col-notes {
+      width: 118px;
+      white-space: nowrap;
+    }
+
+    tbody tr.active:hover {
+      background: var(--hover-bg);
+    }
+
+    .num {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      width: 2.5rem;
+    }
+
+    .folios {
+      font-size: 0.87rem;
+      line-height: 1.7;
+    }
+
+    .folio-link {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 2px;
+      border-radius: 2px;
+      padding: 0 0.08rem;
+    }
+
+    .folio-link:hover {
+      background: var(--accent-soft);
+      text-decoration-style: solid;
+    }
+
+    tr.raturee {
+      background: var(--del-bg);
+    }
+
+    tr.raturee .folio-link {
+      color: #6e3b3b;
+    }
+
+    del {
+      text-decoration: line-through;
+      color: #6e3b3b;
+    }
+
+    del.caviardage {
+      background: #e3d6d3;
+      padding: 0 0.15rem;
+    }
+
+    .unclear {
+      background: var(--unclear-bg);
+      border-bottom: 1px dashed var(--unclear-border);
+      padding: 0 0.1rem;
+      cursor: help;
+    }
+
+    /* Renvois de notes par ligne (IA vs Éditeur) */
+    .notes-cell {
+      white-space: nowrap;
+      vertical-align: top;
+    }
+
+    .note-refs {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+
+    .note-ref {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.18rem 0.45rem;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .note-ref sup {
+      font-size: 0.66rem;
+      font-weight: 500;
+      margin-left: 0.08rem;
+    }
+
+    .note-ia {
+      background: var(--ia-bg);
+      border: 1px solid var(--ia-border);
+      color: var(--ia-text);
+    }
+
+    .note-ia:hover,
+    .note-ia:focus-visible,
+    .note-ia.is-active {
+      background: #d6e2ee;
+      border-color: var(--ia-text);
+      outline: none;
+    }
+
+    .note-ed {
+      background: var(--ed-bg);
+      border: 1px solid var(--ed-border);
+      color: var(--ed-text);
+    }
+
+    .note-ed:hover,
+    .note-ed:focus-visible,
+    .note-ed.is-active {
+      background: #fae2c7;
+      border-color: var(--ed-text);
+      outline: none;
+    }
+
+    .note-ia.is-pinned {
+      box-shadow: 0 0 0 2px rgba(36, 64, 95, 0.28);
+    }
+
+    .note-ed.is-pinned {
+      box-shadow: 0 0 0 2px rgba(125, 68, 20, 0.28);
+    }
+
+    /* Infobulle flottante / épinglable */
+    .note-popover {
+      position: fixed;
+      z-index: 1000;
+      width: min(400px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--ia-text);
+      border-radius: 6px;
+      box-shadow: 0 10px 28px rgba(35, 32, 27, 0.2);
+      padding: 0.75rem 0.9rem 0.65rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      font-size: 0.85rem;
+      line-height: 1.48;
+      display: none;
+    }
+
+    .note-popover.is-open {
+      display: block;
+    }
+
+    .note-popover[data-author="ia"] {
+      border-top-color: var(--ia-text);
+    }
+
+    .note-popover[data-author="ed"] {
+      border-top-color: var(--ed-text);
+    }
+
+    .popover-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .popover-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+    }
+
+    .note-popover[data-author="ia"] .popover-badge {
+      background: var(--ia-bg);
+      color: var(--ia-text);
+    }
+
+    .note-popover[data-author="ed"] .popover-badge {
+      background: var(--ed-bg);
+      color: var(--ed-text);
+    }
+
+    .popover-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 0 0.2rem;
+      cursor: pointer;
+    }
+
+    .popover-close:hover {
+      color: var(--ink);
+    }
+
+    .popover-diff {
+      background: #f5f2eb;
+      border-left: 3px solid var(--ia-border);
+      padding: 0.4rem 0.55rem;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      margin: 0 0 0.5rem;
+      color: var(--ink);
+    }
+
+    .note-popover[data-author="ed"] .popover-diff {
+      border-left-color: var(--ed-border);
+      background: #fcf6ee;
+    }
+
+    .popover-body {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .popover-foot {
+      margin: 0.55rem 0 0;
+      padding-top: 0.4rem;
+      border-top: 1px solid #ece7dc;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Emplacement réservé à la future carte interactive (lettre A uniquement) */
+    .section-subtitle {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: -0.35rem 0 0.85rem;
+    }
+
+    .map-placeholder {
+      min-height: 360px;
+      border: 2px dashed var(--border);
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 31px,
+          rgba(44, 74, 110, 0.05) 31px,
+          rgba(44, 74, 110, 0.05) 32px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 31px,
+          rgba(44, 74, 110, 0.05) 31px,
+          rgba(44, 74, 110, 0.05) 32px
+        ),
+        #faf9f6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .map-placeholder svg {
+      width: 44px;
+      height: 44px;
+      color: var(--accent);
+      opacity: 0.7;
+      margin-bottom: 0.65rem;
+    }
+
+    .map-placeholder-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.35rem;
+    }
+
+    .map-placeholder-text {
+      font-size: 0.86rem;
+      max-width: 56ch;
+      margin: 0;
+    }
+
+    .map-placeholder code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      background: #ece7dc;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* Fenêtre d'aperçu au clic sur un folio */
+    dialog#folio-dialog {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+      max-width: 480px;
+      width: calc(100% - 2rem);
+      box-shadow: 0 12px 32px rgba(35, 32, 27, 0.18);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+    }
+
+    dialog#folio-dialog::backdrop {
+      background: rgba(35, 32, 27, 0.45);
+    }
+
+    dialog#folio-dialog h3 {
+      margin: 0 0 0.5rem;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+    }
+
+    dialog#folio-dialog p {
+      font-size: 0.9rem;
+      margin: 0.35rem 0;
+    }
+
+    dialog#folio-dialog .dialog-path {
+      background: #f0ece3;
+      padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.8rem;
+      margin: 0.65rem 0 0.9rem;
+      word-break: break-all;
+    }
+
+    dialog#folio-dialog .dialog-source {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    dialog#folio-dialog button {
+      margin-top: 0.75rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 0 0.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.4rem 1rem;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 0.9rem;
+      }
+
+      .map-placeholder {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Édition numérique de source archivistique</p>
+    <h1>Répertoire des correspondances de la maison Lacoudrais (1790)</h1>
+    <div class="meta-bar">
+      <span><strong>Source :</strong> Archives départementales du Calvados, cote 9E12 10</span>
+      <span><strong>Année :</strong> 1790</span>
+      <span><strong>Producteur :</strong> Maison Lacoudrais</span>
+    </div>
+    <p class="intro">
+      Ce site rassemble progressivement l’édition diplomatique du répertoire alphabétique du registre de correspondances. Chaque onglet du registre y sera intégré à terme, et chaque numéro de folio renverra directement vers la retranscription intégrale de la correspondance correspondante.
+    </p>
+  </header>
+
+  <nav class="alpha-nav" aria-label="Onglets alphabétiques du répertoire">
+    <div class="alpha-nav-head">
+      <span class="alpha-nav-title">Onglets alphabétiques du registre</span>
+      <span class="alpha-nav-note">En ligne : <strong>A</strong> &nbsp;·&nbsp; Onglets B–Y à venir</span>
+    </div>
+    <div class="alpha-tabs">
+      <button type="button" class="alpha-tab active" data-letter="A" aria-current="page">A</button>
+      <button type="button" class="alpha-tab pending" data-letter="B" title="Onglet B — transcription à venir">B</button>
+      <button type="button" class="alpha-tab pending" data-letter="C" title="Onglet C — transcription à venir">C</button>
+      <button type="button" class="alpha-tab pending" data-letter="D" title="Onglet D — transcription à venir">D</button>
+      <button type="button" class="alpha-tab pending" data-letter="E" title="Onglet E — transcription à venir">E</button>
+      <button type="button" class="alpha-tab pending" data-letter="F" title="Onglet F — transcription à venir">F</button>
+      <button type="button" class="alpha-tab pending" data-letter="G" title="Onglet G — transcription à venir">G</button>
+      <button type="button" class="alpha-tab pending" data-letter="H" title="Onglet H — transcription à venir">H</button>
+      <button type="button" class="alpha-tab pending" data-letter="J" title="Onglet J — transcription à venir">J</button>
+      <button type="button" class="alpha-tab pending" data-letter="K" title="Onglet K — transcription à venir">K</button>
+      <button type="button" class="alpha-tab pending" data-letter="L" title="Onglet L — transcription à venir">L</button>
+      <button type="button" class="alpha-tab pending" data-letter="M" title="Onglet M — transcription à venir">M</button>
+      <button type="button" class="alpha-tab pending" data-letter="N" title="Onglet N — transcription à venir">N</button>
+      <button type="button" class="alpha-tab pending" data-letter="O" title="Onglet O — transcription à venir">O</button>
+      <button type="button" class="alpha-tab pending" data-letter="P" title="Onglet P — transcription à venir">P</button>
+      <button type="button" class="alpha-tab pending" data-letter="Q" title="Onglet Q — transcription à venir">Q</button>
+      <button type="button" class="alpha-tab pending" data-letter="R" title="Onglet R — transcription à venir">R</button>
+      <button type="button" class="alpha-tab pending" data-letter="S" title="Onglet S — transcription à venir">S</button>
+      <button type="button" class="alpha-tab pending" data-letter="T" title="Onglet T — transcription à venir">T</button>
+      <button type="button" class="alpha-tab pending" data-letter="V" title="Onglet V — transcription à venir">V</button>
+      <button type="button" class="alpha-tab pending" data-letter="X" title="Onglet X — transcription à venir">X</button>
+      <button type="button" class="alpha-tab pending" data-letter="Y" title="Onglet Y — transcription à venir">Y</button>
+    </div>
+    <div id="tab-notice" class="tab-notice" role="status" aria-live="polite">
+      <span id="tab-notice-text"></span>
+      <button type="button" id="close-tab-notice">Fermer</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <p class="stats">
+          <strong>Onglet affiché :</strong> A (recto) &nbsp;|&nbsp;
+          <strong>Entrées :</strong> 12 (dont 2 raturées) &nbsp;|&nbsp;
+          <strong>Occurrences de folios :</strong> 64 (actives : 61, raturées : 3)
+        </p>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-ratures" checked>
+          Afficher les lignes raturées
+        </label>
+      </div>
+      <p class="legend">
+        <span class="badge-ia-sample">IA</span> : note de transcription initiale de l’IA &nbsp;·&nbsp;
+        <span class="badge-ed-sample">Éd.</span> : ma correction ou note éditoriale (absence = lecture conforme à l’IA ; <em>survoler ou cliquer pour épingler</em>) &nbsp;·&nbsp;
+        <span class="badge-unclear">texte incertain</span> : lecture paléographique incertaine &nbsp;·&nbsp;
+        <span class="badge-del">texte barré</span> : entrée raturée ou caviardée &nbsp;·&nbsp;
+        <span class="badge-link">12</span> : lien vers la future retranscription
+      </p>
+    </div>
+
+    <section class="panel" id="panel-diplomatique">
+      <h2>Édition diplomatique — Onglet A (recto)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Ville</th>
+            <th>Correspondant</th>
+            <th>Folios</th>
+            <th class="col-notes">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="entry active" data-correspondant="[Thas Ls?] Asselin (Rouen)">
+            <td class="num">01</td>
+            <td>Rouen</td>
+            <td><span class="unclear" title="Initiales ornées incertaines (IA : [F.s? S.a?], Éd. : [Thas Ls?])">[Th<sup>as</sup> L<sup>s</sup>?]</span> Asselin</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f001.html" class="folio-link" data-folio="1">1</a>. <a href="correspondances/f016.html" class="folio-link" data-folio="16">16</a>. <a href="correspondances/f022.html" class="folio-link" data-folio="22">22</a>. <a href="correspondances/f059.html" class="folio-link" data-folio="59">59</a>. <a href="correspondances/f092.html" class="folio-link" data-folio="92">92</a>. <a href="correspondances/f094.html" class="folio-link" data-folio="94">94</a>. <a href="correspondances/f097.html" class="folio-link" data-folio="97">97</a>. <a href="correspondances/f108.html" class="folio-link" data-folio="108">108</a>. <a href="correspondances/f109.html" class="folio-link" data-folio="109">109</a>. <a href="correspondances/f116.html" class="folio-link" data-folio="116">116</a>. <a href="correspondances/f132.html" class="folio-link" data-folio="132"><span class="unclear" title="Lecture incertaine : petits chiffres serrés contre l’onglet A (IA & Éd.)">[132?]</span></a>. <a href="correspondances/f140.html" class="folio-link" data-folio="140"><span class="unclear" title="Lecture incertaine : petits chiffres serrés contre l’onglet A (IA & Éd.)">[140?]</span></a>. <a href="correspondances/f149.html" class="folio-link" data-folio="149">149</a>. <a href="correspondances/f155.html" class="folio-link" data-folio="155">155</a>. <a href="correspondances/f188.html" class="folio-link" data-folio="188">188</a>. <a href="correspondances/f199.html" class="folio-link" data-folio="199">199</a>. <a href="correspondances/f225.html" class="folio-link" data-folio="225"><span class="unclear" title="Lecture incertaine maintenue (IA & Éd.)">[225?]</span></a>. <a href="correspondances/f274.html" class="folio-link" data-folio="274">274</a>. <a href="correspondances/f281.html" class="folio-link" data-folio="281">281</a>. <a href="correspondances/f283.html" class="folio-link" data-folio="283">283</a>. <a href="correspondances/f332.html" class="folio-link" data-folio="332">332</a>. <a href="correspondances/f338.html" class="folio-link" data-folio="338">338</a>. <a href="correspondances/f370.html" class="folio-link" data-folio="370">370</a>. <a href="correspondances/f449.html" class="folio-link" data-folio="449"><span class="unclear" title="Lecture incertaine : encre peu appuyée, 419 ou 479 possible (IA & Éd.)">[449?]</span></a>. <a href="correspondances/f509.html" class="folio-link" data-folio="509">509</a>. <a href="correspondances/f512.html" class="folio-link" data-folio="512">512</a>. <a href="correspondances/f532.html" class="folio-link" data-folio="532">532</a>. <a href="correspondances/f536.html" class="folio-link" data-folio="536">536</a>. <a href="correspondances/f552.html" class="folio-link" data-folio="552"><span class="unclear" title="Lecture incertaine : traversé par le jambage du 7 de 274 (IA & Éd.)">[552?]</span></a>. <a href="correspondances/f576.html" class="folio-link" data-folio="576">576</a>. <a href="correspondances/f603.html" class="folio-link" data-folio="603">603</a>. <a href="correspondances/f631.html" class="folio-link" data-folio="631">631</a>. <a href="correspondances/f632.html" class="folio-link" data-folio="632">632</a>. <a href="correspondances/f701.html" class="folio-link" data-folio="701">701</a>. <a href="correspondances/f702.html" class="folio-link" data-folio="702">702</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="01" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 01">IA<sup>1</sup></button> <button type="button" class="note-ref note-ed" data-line="01" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 01">Éd.<sup>1</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="Mr. Augrau Pere (Rouën)">
+            <td class="num">02</td>
+            <td>Rouën</td>
+            <td>M<sup>r</sup>. Augrau Pere</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f017.html" class="folio-link" data-folio="17">17</a>. <a href="correspondances/f209.html" class="folio-link" data-folio="209">209</a>. <a href="correspondances/f275.html" class="folio-link" data-folio="275">275</a>. <a href="correspondances/f539.html" class="folio-link" data-folio="539"><span class="unclear" title="Lecture incertaine : encre pâle (noté par l’IA, mis entre crochets par l’éditeur)">[539?]</span></a>. <a href="correspondances/f566.html" class="folio-link" data-folio="566">566</a>. <a href="correspondances/f642.html" class="folio-link" data-folio="642">642</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="02" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 02">IA<sup>2</sup></button> <button type="button" class="note-ref note-ed" data-line="02" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 02">Éd.<sup>2</sup></button></div></td>
+          </tr>
+          <tr class="entry raturee" data-correspondant="Mr. hellot fils (Rouën — entrée raturée)">
+            <td class="num">03</td>
+            <td><del class="strikethrough">Rouën</del></td>
+            <td><del class="strikethrough">M<sup>r</sup>. hellot fils</del></td>
+            <td class="folios"><del class="strikethrough">f<sup>o</sup> <a href="correspondances/f017.html" class="folio-link" data-folio="17">17</a>. <a href="correspondances/f029.html" class="folio-link" data-folio="29">29</a>.</del></td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="03" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 03">IA<sup>3</sup></button> <button type="button" class="note-ref note-ed" data-line="03" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 03">Éd.<sup>3</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="M. Lebas Despreaux (Lisieux)">
+            <td class="num">04</td>
+            <td>Lisieux</td>
+            <td>M. Lebas Despreaux</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f156.html" class="folio-link" data-folio="156">156</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="04" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 04">IA<sup>4</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="M. Beaupré de la roquelle (Vimoutiers)">
+            <td class="num">05</td>
+            <td>Vimoutiers</td>
+            <td>M. Beaupré de la roquelle</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f156.html" class="folio-link" data-folio="156">156</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="05" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 05">IA<sup>5</sup></button> <button type="button" class="note-ref note-ed" data-line="05" data-author="ed" aria-expanded="false" aria-label="Note de l’éditeur, ligne 05">Éd.<sup>5</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="M. Jn fred: albert (memel)">
+            <td class="num">06</td>
+            <td>memel</td>
+            <td>M. J<sup>n</sup> fred: albert</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f171.html" class="folio-link" data-folio="171">171</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="06" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 06">IA<sup>6</sup></button> <button type="button" class="note-ref note-ed" data-line="06" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 06">Éd.<sup>6</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="M. Jn bte Asselin (Roüen)">
+            <td class="num">07</td>
+            <td>Roüen</td>
+            <td>M. J<sup>n</sup> b<sup>te</sup> Asselin</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f268.html" class="folio-link" data-folio="268">268</a>. <a href="correspondances/f294.html" class="folio-link" data-folio="294">294</a>. <a href="correspondances/f331.html" class="folio-link" data-folio="331">331</a>. <a href="correspondances/f367.html" class="folio-link" data-folio="367">367</a>. <a href="correspondances/f373.html" class="folio-link" data-folio="373">373</a>. <a href="correspondances/f376.html" class="folio-link" data-folio="376">376</a>. <a href="correspondances/f422.html" class="folio-link" data-folio="422">422</a>. <a href="correspondances/f632.html" class="folio-link" data-folio="632"><span class="unclear" title="Lecture incertaine : taché ou surchargé (IA & Éd.)">[632?]</span></a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="07" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 07">IA<sup>7</sup></button> <button type="button" class="note-ref note-ed" data-line="07" data-author="ed" aria-expanded="false" aria-label="Note de l’éditeur, ligne 07">Éd.<sup>7</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="Mrs Achard freres (Roüen)">
+            <td class="num">08</td>
+            <td>Roüen</td>
+            <td>M<sup>rs</sup> Achard freres</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f275.html" class="folio-link" data-folio="275">275</a>. <a href="correspondances/f309.html" class="folio-link" data-folio="309">309</a>. <a href="correspondances/f422.html" class="folio-link" data-folio="422">422</a>. <a href="correspondances/f461.html" class="folio-link" data-folio="461">461</a>. <a href="correspondances/f586.html" class="folio-link" data-folio="586">586</a>. <a href="correspondances/f609.html" class="folio-link" data-folio="609"><span class="unclear" title="Lecture incertaine : 609 ou 605 selon le tracé (IA & Éd.)">[609?]</span></a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="08" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 08">IA<sup>8</sup></button> <button type="button" class="note-ref note-ed" data-line="08" data-author="ed" aria-expanded="false" aria-label="Note de l’éditeur, ligne 08">Éd.<sup>8</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="M. aufrye (Deville)">
+            <td class="num">09</td>
+            <td>Deville</td>
+            <td>M. aufrye</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f368.html" class="folio-link" data-folio="368">368</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="09" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 09">IA<sup>9</sup></button></div></td>
+          </tr>
+          <tr class="entry raturee" data-correspondant="M. Jacinthe [fernd.?] Bendeyra (Lisbonne — entrée raturée)">
+            <td class="num">10</td>
+            <td><del class="caviardage">Lisbonne</del></td>
+            <td><del class="caviardage">M. Jacinthe <span class="unclear" title="Segment incertain sous rature (transcription manuelle)">[fernd.?]</span> Bendeyra</del></td>
+            <td class="folios"><del class="caviardage">f<sup>o</sup> <a href="correspondances/f380.html" class="folio-link" data-folio="380">380</a>.</del></td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="10" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 10">IA<sup>10</sup></button> <button type="button" class="note-ref note-ed" data-line="10" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 10">Éd.<sup>10</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="Mrs Les Administrateurs des postes (Paris.)">
+            <td class="num">11</td>
+            <td>Paris.</td>
+            <td>M<sup>rs</sup> Les Administrateurs des postes</td>
+            <td class="folios">f<sup>o</sup> <a href="correspondances/f406.html" class="folio-link" data-folio="406">406</a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="11" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 11">IA<sup>11</sup></button></div></td>
+          </tr>
+          <tr class="entry active" data-correspondant="Mrs Amet Ronus &amp; Cie (Havre)">
+            <td class="num">12</td>
+            <td>Havre</td>
+            <td>M<sup>rs</sup> Amet Ronus &amp; C<sup>ie</sup></td>
+            <td class="folios"><a href="correspondances/f656.html" class="folio-link" data-folio="656"><span class="unclear" title="Lecture incertaine : chiffre médian peu appuyé, 656 ou 636 (IA & Éd.)">[656?]</span></a>.</td>
+            <td class="notes-cell"><div class="note-refs"><button type="button" class="note-ref note-ia" data-line="12" data-author="ia" aria-expanded="false" aria-label="Note initiale de l’IA, ligne 12">IA<sup>12</sup></button> <button type="button" class="note-ref note-ed" data-line="12" data-author="ed" aria-expanded="false" aria-label="Correction de l’éditeur, ligne 12">Éd.<sup>12</sup></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Carte interactive (lettre A uniquement) -->
+    <section class="panel map-section" id="carte-lettre-a">
+      <h2>Carte interactive de l’index — Onglet A</h2>
+      <p class="section-subtitle">
+        Cartographie des lieux de correspondance recensés sous la lettre A (registre 1790, Archives départementales du Calvados, 9E12 10).
+      </p>
+      <iframe
+        class="map-frame"
+        src="carte_lacoudrais.html"
+        title="Carte interactive des correspondants de l’onglet A (recto)"
+        loading="lazy">
+      </iframe>
+    </section>
+  </main>
+
+  <footer>
+    <span>Correspondances de la maison Lacoudrais (1790) — Archives départementales du Calvados, cote 9E12 10</span>
+    <span>Édition numérique en cours (onglet A publié)</span>
+  </footer>
+
+  <!-- Infobulle flottante / épinglable pour les notes IA et éditeur -->
+  <aside id="note-popover" class="note-popover" role="tooltip" aria-live="polite">
+    <div class="popover-head">
+      <span id="popover-badge" class="popover-badge"></span>
+      <button type="button" id="popover-close" class="popover-close" aria-label="Fermer la note" hidden>×</button>
+    </div>
+    <p id="popover-diff" class="popover-diff" hidden></p>
+    <p id="popover-body" class="popover-body"></p>
+    <p id="popover-foot" class="popover-foot"></p>
+  </aside>
+
+  <!-- Fenêtre d'aperçu lorsqu'on clique sur un numéro de folio -->
+  <dialog id="folio-dialog" aria-labelledby="dialog-title">
+    <h3 id="dialog-title">Correspondance — Folio</h3>
+    <p id="dialog-correspondant"></p>
+    <p>La retranscription intégrale de cette correspondance n’est pas encore publiée. Ce lien renverra vers la page dédiée :</p>
+    <div class="dialog-path" id="dialog-path"></div>
+    <p class="dialog-source">Registre de 1790 — Maison Lacoudrais (Archives départementales du Calvados, cote 9E12 10).</p>
+    <button type="button" id="close-dialog">Fermer</button>
+  </dialog>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const NOTES_DATA = {
+        "01": {
+          "ia_note": "deux initiales ornées avec exposants avant Asselin incertaines (possiblement F suivi d'un exposant s/as/rs et S ou L/S suivi d'un exposant a/r/t) ; pas de tréma visible sur Rouen ; numéros répartis sur 3 lignes ; [132?] et [140?] petits et serrés contre l'onglet A ; [336?] possiblement 338 ; [449?] lecture peu appuyée (possiblement 419 ou 479) ; 570. inscrit à l'encre plus foncée en marge droite près de l'onglet B (hors ordre croissant par rapport à la 3e ligne) ; le jambage du 7 de 274 traverse le chiffre médian de [552?] et celui du 7 de 370 traverse 701 ; 632 suivi de deux points ; encre plus épaisse sur 108, 188, 281, 570 et 701.",
+          "ia_diff": "Correspondant : « [F.s? S.a?] Asselin » → « [Thas Ls?] Asselin » · Folios : « [336?] » → « 338 » ; « 570. » exclu (36 relevés par l’IA contre 35 retenus).",
+          "ed_note": "« F.s S.a Asselin » corrigé en « Thas Ls Asselin » (probablement Thomas et Louis Asselin). Folio « 336 » corrigé en « 338 » ; le numéro « 570 » relevé par l’IA a été exclu car il figure sur l’onglet B sous-jacent (recto, ligne 1), visible par découpe de la page A. Incertitudes maintenues sur les folios 132, 140, 225, 449 et 552.",
+          "ed_kind": "Correction"
+        },
+        "02": {
+          "ia_note": "tréma décalé vers la droite (au-dessus de e/en) ; nom incertain (Augran, Augrau ou Angran) ; initiale de [pere?] en forme de boucle haute (p/P ou S?) ; encre pâle sur 539 ; trait fléché horizontal au-dessus de la fin de la ligne allant vers la marge droite.",
+          "ia_diff": "Correspondant : « Mr. [Augran?] [pere?] » → « Mr. Augrau Pere » · Folio : « 539. » → « [539?]. »",
+          "ed_note": "« Augran » corrigé en « Augrau » et « [pere?] » confirmé en « Pere ». Tréma décalé sur le manuscrit ; incertitude matérialisée entre crochets sur le folio 539 (encre pâle).",
+          "ed_kind": "Correction"
+        },
+        "03": {
+          "ia_note": "ligne barrée horizontalement d'un trait continu de la ville jusqu'aux folios ; tréma sur Rouën ; nom incertain (bellet ou bellot) ; deux petits traits ou guillemets de fin après 29.",
+          "ia_diff": "Correspondant : « [Mr.?] [bellet?] fils » → « Mr. hellot fils »",
+          "ed_note": "« [Mr.?] [bellet?] » corrigé en « Mr. hellot ». Ligne entièrement barrée d’un trait horizontal continu.",
+          "ed_kind": "Correction"
+        },
+        "04": {
+          "ia_note": "initiale L de Lisieux dans l'ombre proche du pli de reliure.",
+          "ia_diff": null,
+          "ed_note": null,
+          "ed_kind": null
+        },
+        "05": {
+          "ia_note": "initiale V de Vimoutiers proche du pli de reliure.",
+          "ia_diff": null,
+          "ed_note": "Doublon probable avec l’onglet B recto (f° 156), à vérifier lors de la mise en ligne de la lettre B.",
+          "ed_kind": "Note"
+        },
+        "06": {
+          "ia_note": "encre pâle sur la ville et le correspondant (encre plus foncée sur 171) ; initiale minuscule sur memel suivie d'un tiret horizontal ; accent incertain sur [fréd:?] (fréd: ou fred:) suivi de deux points ; albert avec initiale minuscule et accolé à f°.",
+          "ia_diff": "Correspondant : « M. Jn [fréd:?] albert » → « M. Jn fred: albert »",
+          "ed_note": "« [fréd:?] » corrigé sans accent en « fred: ». Encre pâle sur la ville et le nom.",
+          "ed_kind": "Correction"
+        },
+        "07": {
+          "ia_note": "tréma sur le u de Roüen ; second rang de folios (422. [632?].) ajouté en dessous de 268. 294. ; [632?] taché ou surchargé sur un chiffre antérieur (possiblement 632 ou 463/602).",
+          "ia_diff": null,
+          "ed_note": "Second rang de folios confirmé (422, [632?]) ; incertitude maintenue sur 632 (taché ou surchargé).",
+          "ed_kind": "Note"
+        },
+        "08": {
+          "ia_note": "tréma sur le u de Roüen ; freres accolé à f° ; dernier chiffre incertain (609 ou 605).",
+          "ia_diff": null,
+          "ed_note": "Incertitude maintenue sur le dernier folio (609 ou 605 selon le tracé).",
+          "ed_kind": "Note"
+        },
+        "09": {
+          "ia_note": "initiale minuscule sur aufrye ; aucun accent visible sur Deville.",
+          "ia_diff": null,
+          "ed_note": null,
+          "ed_kind": null
+        },
+        "10": {
+          "ia_note": "ligne entièrement caviardée par une série serrée de boucles et hachures à l'encre noire ; ville peut-être Lisbonne (L initial, i pointé, boucle haute type b) ; mention initiale probable Mr. ou Mrs. ; mention f° discernable avant ce qui semble être trois chiffres illisibles.",
+          "ia_diff": "Ville : « [Lisbonne?] » → « Lisbonne » · Correspondant : « [illisible] » → « M. Jacinthe [fernd.?] Bendeyra » · Folios : « [f°?] [illisible] » → « f° 380. »",
+          "ed_note": "Ligne entièrement caviardée. L’IA n’a pas pu lire sous la rature hormis « Lisbonne » ; transcription manuelle (renvoi croisé probable avec l’onglet B recto, f° 380).",
+          "ed_kind": "Correction"
+        },
+        "11": {
+          "ia_note": "initiale P de Paris partiellement dans l'ombre du pli de reliure ; point après Paris ; deux points après postes.",
+          "ia_diff": null,
+          "ed_note": null,
+          "ed_kind": null
+        },
+        "12": {
+          "ia_note": "absence de la mention f° ; initiale H de Havre partiellement dans l'ombre du pli de reliure ; premier mot du correspondant incertain suivi d'un point (Ancn., Amon. ou Anen.) ; second mot incertain (Rous, Rons, Rouns ou Ronus) ; chiffre médian peu appuyé (656 ou 636), suivi de deux points.",
+          "ia_diff": "Correspondant : « Mrs [Ancn.?] [Rous?] & Cie » → « Mrs Amet Ronus & Cie »",
+          "ed_note": "« Ancn. Rous & Cie » corrigé en « Amet Ronus & Cie ». Absence de la mention « f° » confirmée ; incertitude maintenue sur 656 (656 ou 636).",
+          "ed_kind": "Correction"
+        }
+      };
+
+      const main = document.querySelector("main");
+      const toggleRatures = document.getElementById("toggle-ratures");
+
+      // Afficher / masquer les lignes raturées
+      if (toggleRatures) {
+        toggleRatures.addEventListener("change", () => {
+          main.classList.toggle("hide-ratures", !toggleRatures.checked);
+          if (pinnedBtn && !toggleRatures.checked && pinnedBtn.closest("tr.raturee")) {
+            closePopover();
+          }
+        });
+      }
+
+      // Bandeau d'information pour les onglets alphabétiques B–Y à venir
+      const pendingTabs = document.querySelectorAll(".alpha-tab.pending");
+      const tabNotice = document.getElementById("tab-notice");
+      const tabNoticeText = document.getElementById("tab-notice-text");
+      const closeTabNotice = document.getElementById("close-tab-notice");
+
+      pendingTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const letter = tab.dataset.letter;
+          tabNoticeText.textContent = `Onglet « ${letter} » : transcription à venir. Seul l’onglet A (recto) est actuellement publié sur cette page.`;
+          tabNotice.classList.add("visible");
+        });
+      });
+
+      if (closeTabNotice) {
+        closeTabNotice.addEventListener("click", () => {
+          tabNotice.classList.remove("visible");
+        });
+      }
+
+      // Infobulle flottante (survol) et épinglable (clic) pour les notes IA / Éditeur
+      const popover = document.getElementById("note-popover");
+      const popoverBadge = document.getElementById("popover-badge");
+      const popoverDiff = document.getElementById("popover-diff");
+      const popoverBody = document.getElementById("popover-body");
+      const popoverFoot = document.getElementById("popover-foot");
+      const popoverClose = document.getElementById("popover-close");
+      const noteButtons = document.querySelectorAll(".note-ref");
+
+      let activeBtn = null;
+      let pinnedBtn = null;
+      let hideTimer = null;
+
+      function positionPopover(btn) {
+        const rect = btn.getBoundingClientRect();
+        const popRect = popover.getBoundingClientRect();
+        const pad = 12;
+
+        let left = rect.right - popRect.width;
+        if (left < pad) left = pad;
+        if (left + popRect.width > window.innerWidth - pad) {
+          left = window.innerWidth - popRect.width - pad;
+        }
+
+        let top = rect.bottom + 8;
+        if (top + popRect.height > window.innerHeight - pad) {
+          const topAbove = rect.top - popRect.height - 8;
+          top = topAbove >= pad ? topAbove : Math.max(pad, window.innerHeight - popRect.height - pad);
+        }
+
+        popover.style.left = `${left}px`;
+        popover.style.top = `${top}px`;
+      }
+
+      function renderPopoverContent(line, author, isPinned) {
+        const entry = NOTES_DATA[line];
+        if (!entry) return false;
+
+        popover.dataset.author = author;
+        if (author === "ia") {
+          popoverBadge.textContent = `Note initiale de l’IA — Ligne ${line}`;
+          if (entry.ia_diff) {
+            popoverDiff.textContent = `Écart avec l’édition retenue : ${entry.ia_diff}`;
+            popoverDiff.hidden = false;
+          } else {
+            popoverDiff.hidden = true;
+          }
+          popoverBody.textContent = entry.ia_note;
+        } else {
+          const kind = entry.ed_kind === "Correction" ? "Correction de l’éditeur" : "Note de l’éditeur";
+          popoverBadge.textContent = `${kind} — Ligne ${line}`;
+          if (entry.ia_diff) {
+            popoverDiff.textContent = `Par rapport à l’IA : ${entry.ia_diff}`;
+            popoverDiff.hidden = false;
+          } else {
+            popoverDiff.hidden = true;
+          }
+          popoverBody.textContent = entry.ed_note;
+        }
+
+        popoverFoot.textContent = isPinned
+          ? "Note épinglée — cliquez ailleurs, sur × ou appuyez sur Échap pour fermer."
+          : "Survol : aperçu rapide · Clic : épingler cette note.";
+        popoverClose.hidden = !isPinned;
+        popover.setAttribute("role", isPinned ? "dialog" : "tooltip");
+        return true;
+      }
+
+      function clearActiveStates() {
+        noteButtons.forEach((b) => {
+          b.classList.remove("is-active", "is-pinned");
+          b.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      function openPopover(btn, pin) {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+        const ok = renderPopoverContent(btn.dataset.line, btn.dataset.author, pin);
+        if (!ok) return;
+
+        clearActiveStates();
+        activeBtn = btn;
+        if (pin) {
+          pinnedBtn = btn;
+          btn.classList.add("is-pinned");
+        }
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-expanded", "true");
+
+        popover.classList.add("is-open");
+        positionPopover(btn);
+      }
+
+      function closePopover() {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+        popover.classList.remove("is-open");
+        clearActiveStates();
+        activeBtn = null;
+        pinnedBtn = null;
+      }
+
+      function scheduleHide() {
+        if (pinnedBtn) return;
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!pinnedBtn) closePopover();
+        }, 160);
+      }
+
+      noteButtons.forEach((btn) => {
+        btn.addEventListener("mouseenter", () => {
+          if (!pinnedBtn) openPopover(btn, false);
+        });
+        btn.addEventListener("mouseleave", scheduleHide);
+        btn.addEventListener("focus", () => {
+          if (!pinnedBtn) openPopover(btn, false);
+        });
+        btn.addEventListener("blur", () => {
+          if (!pinnedBtn) scheduleHide();
+        });
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (pinnedBtn === btn) {
+            closePopover();
+          } else {
+            openPopover(btn, true);
+          }
+        });
+      });
+
+      popover.addEventListener("mouseenter", () => {
+        if (hideTimer) {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+        }
+      });
+      popover.addEventListener("mouseleave", scheduleHide);
+      popoverClose.addEventListener("click", closePopover);
+
+      document.addEventListener("click", (event) => {
+        if (pinnedBtn && !popover.contains(event.target) && !event.target.closest(".note-ref")) {
+          closePopover();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && popover.classList.contains("is-open")) {
+          const btnToFocus = pinnedBtn || activeBtn;
+          closePopover();
+          if (btnToFocus) btnToFocus.focus();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        if (pinnedBtn) {
+          const r = pinnedBtn.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) {
+            closePopover();
+          } else {
+            positionPopover(pinnedBtn);
+          }
+        } else if (activeBtn) {
+          closePopover();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", () => {
+        if (activeBtn && popover.classList.contains("is-open")) {
+          positionPopover(activeBtn);
+        }
+      });
+
+      // Aperçu au clic sur un folio tant que la page de la lettre n'est pas publiée
+      // (ajouter data-ready="true" sur un lien <a> dès que sa page correspondances/fXXX.html existe)
+      const dialog = document.getElementById("folio-dialog");
+      const dialogTitle = document.getElementById("dialog-title");
+      const dialogCorr = document.getElementById("dialog-correspondant");
+      const dialogPath = document.getElementById("dialog-path");
+      const closeDialog = document.getElementById("close-dialog");
+
+      document.querySelectorAll(".folio-link:not([data-ready='true'])").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          const num = link.dataset.folio;
+          const row = link.closest("tr");
+          const corr = row ? row.dataset.correspondant : "";
+          const target = link.getAttribute("href");
+          dialogTitle.textContent = `Correspondance — Folio ${num}`;
+          dialogCorr.replaceChildren();
+          const label = document.createElement("strong");
+          label.textContent = "Destinataire : ";
+          dialogCorr.append(label, document.createTextNode(corr));
+          dialogPath.textContent = target;
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          }
+        });
+      });
+
+      if (closeDialog && dialog) {
+        closeDialog.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

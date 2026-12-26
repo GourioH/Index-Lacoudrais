@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ef40fb7c26fbc3961f6f297e2c353044 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ef40fb7c26fbc3961f6f297e2c353044" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ef40fb7c26fbc3961f6f297e2c353044 = L.map(
+                "map_ef40fb7c26fbc3961f6f297e2c353044",
+                {
+                    center: [48.960633333333334, 1.7871000000000004],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_69a2d73896953df1f6e545ac6ff405ec = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri, HERE, Garmin, \u00a9 OpenStreetMap contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_69a2d73896953df1f6e545ac6ff405ec.addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+            var circle_marker_aa69df9d53dbc500b34bc2e3070170e4 = L.circleMarker(
+                [49.4625, 1.0575],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_250c14b6876d47e80a6e5f14ea7082b3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_618fc5de65ac25ff0488c7379cbd845a = $(`<div id="html_618fc5de65ac25ff0488c7379cbd845a" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Déville-lès-Rouen</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>M. aufrye</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_250c14b6876d47e80a6e5f14ea7082b3.setContent(html_618fc5de65ac25ff0488c7379cbd845a);
+            
+        
+
+        circle_marker_aa69df9d53dbc500b34bc2e3070170e4.bindPopup(popup_250c14b6876d47e80a6e5f14ea7082b3)
+        ;
+
+        
+    
+    
+            circle_marker_aa69df9d53dbc500b34bc2e3070170e4.bindTooltip(
+                `<div>
+                     Déville-lès-Rouen : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_397f572e250d4edd4952a72ee1632cd1 = L.circleMarker(
+                [55.7033, 21.1443],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_a0fb2603ca8b0eefc7cf9716ab34c21d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5c09c86fd1f8d4976ebacc27beef6907 = $(`<div id="html_5c09c86fd1f8d4976ebacc27beef6907" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Klaipėda</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>M. Jn fred: albert</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_a0fb2603ca8b0eefc7cf9716ab34c21d.setContent(html_5c09c86fd1f8d4976ebacc27beef6907);
+            
+        
+
+        circle_marker_397f572e250d4edd4952a72ee1632cd1.bindPopup(popup_a0fb2603ca8b0eefc7cf9716ab34c21d)
+        ;
+
+        
+    
+    
+            circle_marker_397f572e250d4edd4952a72ee1632cd1.bindTooltip(
+                `<div>
+                     Klaipėda : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4a2ea8cecc3414f287284e249616d8c = L.circleMarker(
+                [49.4944, 0.1079],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_bce1bf6a14f886eca55b57b4a2ea7623 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e2c74699895b8f1401cc10e24278943c = $(`<div id="html_e2c74699895b8f1401cc10e24278943c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Le Havre</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>Mrs. Amer Ronus & Cie</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_bce1bf6a14f886eca55b57b4a2ea7623.setContent(html_e2c74699895b8f1401cc10e24278943c);
+            
+        
+
+        circle_marker_d4a2ea8cecc3414f287284e249616d8c.bindPopup(popup_bce1bf6a14f886eca55b57b4a2ea7623)
+        ;
+
+        
+    
+    
+            circle_marker_d4a2ea8cecc3414f287284e249616d8c.bindTooltip(
+                `<div>
+                     Le Havre : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5b1274daffc07e7c7d57a87fa7e034c = L.circleMarker(
+                [38.7223, -9.1393],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_f1ca8531d2cf4009bebf5e3efccb8c52 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5c09a734936453a0d044b86c8ae56306 = $(`<div id="html_5c09a734936453a0d044b86c8ae56306" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Lisbonne</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li style='color:gray;'><s>M. Jacinthe</s> (1 f° - raturée)</li>         </ul>     </div>     </div>`)[0];
+                popup_f1ca8531d2cf4009bebf5e3efccb8c52.setContent(html_5c09a734936453a0d044b86c8ae56306);
+            
+        
+
+        circle_marker_a5b1274daffc07e7c7d57a87fa7e034c.bindPopup(popup_f1ca8531d2cf4009bebf5e3efccb8c52)
+        ;
+
+        
+    
+    
+            circle_marker_a5b1274daffc07e7c7d57a87fa7e034c.bindTooltip(
+                `<div>
+                     Lisbonne : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32f4e919693b61b64c7ce4575011ec54 = L.circleMarker(
+                [49.1458, 0.2278],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_76ee05130e28f2e44d5ed745930e819e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_77550219d7b32f136a68ec56a644a291 = $(`<div id="html_77550219d7b32f136a68ec56a644a291" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Lisieux</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>M. Lebas Despreaux</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_76ee05130e28f2e44d5ed745930e819e.setContent(html_77550219d7b32f136a68ec56a644a291);
+            
+        
+
+        circle_marker_32f4e919693b61b64c7ce4575011ec54.bindPopup(popup_76ee05130e28f2e44d5ed745930e819e)
+        ;
+
+        
+    
+    
+            circle_marker_32f4e919693b61b64c7ce4575011ec54.bindTooltip(
+                `<div>
+                     Lisieux : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84f6fa4ebc8ede16fd64ba5731cc2dea = L.circleMarker(
+                [48.8566, 2.3522],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_99402c38802e30f8eac953b1388ce986 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_272272e11bfd9204d863dbb2e0e17da3 = $(`<div id="html_272272e11bfd9204d863dbb2e0e17da3" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Paris</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>Mrs. Les Administrateurs des postes</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_99402c38802e30f8eac953b1388ce986.setContent(html_272272e11bfd9204d863dbb2e0e17da3);
+            
+        
+
+        circle_marker_84f6fa4ebc8ede16fd64ba5731cc2dea.bindPopup(popup_99402c38802e30f8eac953b1388ce986)
+        ;
+
+        
+    
+    
+            circle_marker_84f6fa4ebc8ede16fd64ba5731cc2dea.bindTooltip(
+                `<div>
+                     Paris : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7bd72e931d6a1b31b0f5dec80ad0267f = L.circleMarker(
+                [49.4431, 1.0993],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.0996688705415, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_e720e6b18e47f1ba45c7e1d863675a96 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_658518f2a3ba15fdd0789d12d1c95908 = $(`<div id="html_658518f2a3ba15fdd0789d12d1c95908" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Rouen</h4>         <p style="margin: 0 0 6px 0;"><b>5</b> correspondant(s) | <b>57</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>Th Ls Asselin</b> (35 f°)</li><li><b>M. Jn,, bte,, asselin</b> (8 f°)</li><li><b>Mr,, Augrau Père</b> (6 f°)</li><li><b>Mr,, achard freres</b> (6 f°)</li><li style='color:gray;'><s>Mr hellot fils</s> (2 f° - raturée)</li>         </ul>     </div>     </div>`)[0];
+                popup_e720e6b18e47f1ba45c7e1d863675a96.setContent(html_658518f2a3ba15fdd0789d12d1c95908);
+            
+        
+
+        circle_marker_7bd72e931d6a1b31b0f5dec80ad0267f.bindPopup(popup_e720e6b18e47f1ba45c7e1d863675a96)
+        ;
+
+        
+    
+    
+            circle_marker_7bd72e931d6a1b31b0f5dec80ad0267f.bindTooltip(
+                `<div>
+                     Rouen : 5 corresp., 57 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73dd9e7629e80da79d9c2bbc4f20a9b4 = L.circleMarker(
+                [48.9272, 0.1983],
+                {"bubblingMouseEvents": true, "color": "#1f4e79", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2e75b6", "fillOpacity": 0.65, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.0, "stroke": true, "weight": 3}
+            ).addTo(map_ef40fb7c26fbc3961f6f297e2c353044);
+        
+    
+        var popup_e88684b984a695d9f6c95621f534f8fd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3782bbf4f689f4488b24697fa9e85b24 = $(`<div id="html_3782bbf4f689f4488b24697fa9e85b24" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial, sans-serif; font-size: 13px; max-height: 220px; overflow-y: auto;">         <h4 style="margin: 0 0 6px 0;">Vimoutiers</h4>         <p style="margin: 0 0 6px 0;"><b>1</b> correspondant(s) | <b>1</b> folios</p>         <ul style="padding-left: 16px; margin: 0;">             <li><b>M. Beaupré de la roquelle</b> (1 f°)</li>         </ul>     </div>     </div>`)[0];
+                popup_e88684b984a695d9f6c95621f534f8fd.setContent(html_3782bbf4f689f4488b24697fa9e85b24);
+            
+        
+
+        circle_marker_73dd9e7629e80da79d9c2bbc4f20a9b4.bindPopup(popup_e88684b984a695d9f6c95621f534f8fd)
+        ;
+
+        
+    
+    
+            circle_marker_73dd9e7629e80da79d9c2bbc4f20a9b4.bindTooltip(
+                `<div>
+                     Vimoutiers : 1 corresp., 1 f°
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

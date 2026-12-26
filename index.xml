@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Édition numérique de l’onglet A (recto) du répertoire alphabétique du registre de correspondance AD14, 9E1210</title>
+        <respStmt>
+          <resp>Transcription initiale assistée par IA, relecture paléographique, correction et encodage XML-TEI</resp>
+          <name xml:id="HG">Heddy Gourio</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Édition numérique réalisée dans le cadre de l’ECUE « Édition de textes et Humanités numériques », Master 1 Histoire, Université Côte d’Azur.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>France</country>
+            <settlement>Caen</settlement>
+            <repository>Archives départementales du Calvados</repository>
+            <idno>9E1210</idno>
+          </msIdentifier>
+          <msContents>
+            <summary>Répertoire alphabétique à onglets (lettre A, recto) d’un registre de copies de lettres de la maison de commerce Lacoudrais.</summary>
+          </msContents>
+          <physDesc>
+            <objectDesc>
+              <p>Feuillet pré-réglé à onglet alphabétique découpé (A) sur la marge droite ; deux colonnes (ville à gauche, correspondant et renvois aux folios à droite). Fac-similé : 20260929_143140.jpg.</p>
+            </objectDesc>
+          </physDesc>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Double niveau d’édition encodé via &lt;choice&gt; : niveau diplomatique (&lt;orig&gt;, &lt;abbr&gt;, ratures &lt;del&gt;, lectures incertaines &lt;unclear&gt;) et niveau courant (&lt;reg&gt;, &lt;expan&gt;). Chaque renvoi de folio est isolé dans &lt;ref&gt; pour permettre un comptage automatique et une extraction vers une base de données de réseau épistolaire.</p>
+      </editorialDecl>
+    </encodingDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPlace>
+      <place xml:id="rouen">
+        <placeName>Rouen</placeName>
+        <country>France</country>
+        <location><geo>49.4431 1.0993</geo></location>
+      </place>
+      <place xml:id="lisieux">
+        <placeName>Lisieux</placeName>
+        <country>France</country>
+        <location><geo>49.1458 0.2278</geo></location>
+      </place>
+      <place xml:id="vimoutiers">
+        <placeName>Vimoutiers</placeName>
+        <country>France</country>
+        <location><geo>48.9272 0.1983</geo></location>
+      </place>
+      <place xml:id="memel">
+        <placeName>Klaipėda</placeName>
+        <placeName type="historique">Memel</placeName>
+        <country>Lituanie</country>
+        <location><geo>55.7033 21.1443</geo></location>
+      </place>
+      <place xml:id="deville">
+        <placeName>Deville</placeName>
+        <country>France</country>
+        <note>Homonymie à vérifier au f° 368 : Déville-lès-Rouen (76250) probable plutôt que Deville (08800).</note>
+      </place>
+      <place xml:id="lisbonne">
+        <placeName>Lisbonne</placeName>
+        <country>Portugal</country>
+        <location><geo>38.7223 -9.1393</geo></location>
+      </place>
+      <place xml:id="paris">
+        <placeName>Paris</placeName>
+        <country>France</country>
+        <location><geo>48.8566 2.3522</geo></location>
+      </place>
+      <place xml:id="le_havre">
+        <placeName>Le Havre</placeName>
+        <country>France</country>
+        <location><geo>49.4944 0.1079</geo></location>
+      </place>
+    </listPlace>
+
+    <listOrg>
+      <org xml:id="asselin_th_l">
+        <orgName>Thomas et Louis Asselin (à confirmer)</orgName>
+        <note>Vérifier au f° 1 s’il s’agit bien de Thomas et Louis Asselin.</note>
+      </org>
+      <org xml:id="achard_freres">
+        <orgName>Achard frères</orgName>
+      </org>
+      <org xml:id="postes_paris">
+        <orgName>Les Administrateurs des postes</orgName>
+      </org>
+      <org xml:id="ronus_cie">
+        <orgName>Amet Ronus &amp; Cie</orgName>
+        <note>Vérifier au f° 656 (« Ames Ronns » dans un premier relevé vs « Amet Ronus » ici).</note>
+      </org>
+    </listOrg>
+
+    <listPerson>
+      <person xml:id="augrau_pere"><persName>Augrau père</persName></person>
+      <person xml:id="hellot_fils"><persName>Hellot fils</persName></person>
+      <person xml:id="lebas_despreaux"><persName>Lebas Despreaux</persName></person>
+      <person xml:id="beaupre_roquelle">
+        <persName>Beaupré de la Roquelle</persName>
+        <note>Doublon inter-onglets avec l’onglet B recto (f° 156).</note>
+      </person>
+      <person xml:id="jnf_albert"><persName>Jean Frédéric Albert</persName></person>
+      <person xml:id="jb_asselin"><persName>Jean-Baptiste Asselin</persName></person>
+      <person xml:id="aufrye"><persName>Aufrye</persName></person>
+      <person xml:id="bendeyra">
+        <persName>Jacinthe Fernandes Bandeira (à confirmer)</persName>
+        <note>Entrée raturée ; reclassement probable vers l’onglet B recto (f° 380).</note>
+      </person>
+    </listPerson>
+  </standOff>
+
+  <text>
+    <body>
+      <div type="onglet_index" n="A">
+        <pb n="A r°"/>
+        <head>Onglet A (recto)</head>
+        <table xml:id="tab_A_r" rows="13" cols="3">
+          <row role="label">
+            <cell>Ville</cell>
+            <cell>Correspondant</cell>
+            <cell>Folios</cell>
+          </row>
+
+          <row n="01" xml:id="A_r_01" role="data">
+            <cell role="ville"><placeName ref="#rouen">Rouen</placeName></cell>
+            <cell role="correspondant">
+              <orgName ref="#asselin_th_l"><unclear cert="medium" reason="initiales_ornees"><choice><abbr>Th<hi rend="sup">as</hi></abbr><expan>Thomas</expan></choice> <choice><abbr>L<hi rend="sup">s</hi></abbr><expan>Louis</expan></choice></unclear> Asselin</orgName>
+              <note type="critique" resp="#HG">IA : « F.s S.a Asselin » → corrigé en « Thas Ls Asselin » (probablement Thomas et Louis Asselin).</note>
+            </cell>
+            <cell role="folios">
+              <choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f001">1</ref>. <ref target="#f016">16</ref>. <ref target="#f022">22</ref>. <ref target="#f059">59</ref>. <ref target="#f092">92</ref>. <ref target="#f094">94</ref>. <ref target="#f097">97</ref>. <ref target="#f108">108</ref>. <ref target="#f109">109</ref>. <ref target="#f116">116</ref>. <ref target="#f132"><unclear cert="medium" reason="ecriture_serree">132</unclear></ref>. <ref target="#f140"><unclear cert="medium" reason="ecriture_serree">140</unclear></ref>. <ref target="#f149">149</ref>. <ref target="#f155">155</ref>. <ref target="#f188">188</ref>. <ref target="#f199">199</ref>. <ref target="#f225"><unclear cert="medium" reason="lecture_incertaine">225</unclear></ref>. <ref target="#f274">274</ref>. <ref target="#f281">281</ref>. <ref target="#f283">283</ref>. <ref target="#f332">332</ref>. <ref target="#f338">338</ref>. <ref target="#f370">370</ref>. <ref target="#f449"><unclear cert="medium" reason="encre_pale">449</unclear></ref>. <ref target="#f509"><unclear cert="medium" reason="lecture_incertaine">509</unclear></ref>. <ref target="#f512">512</ref>. <ref target="#f532">532</ref>. <ref target="#f536">536</ref>. <ref target="#f552"><unclear cert="medium" reason="jambage_superpose">552</unclear></ref>. <ref target="#f576">576</ref>. <ref target="#f603">603</ref>. <ref target="#f631">631</ref>. <ref target="#f632">632</ref>. <ref target="#f701">701</ref>. <ref target="#f702">702</ref>.
+              <note type="critique" resp="#HG">IA : « 336 » corrigé en « 338 » ; le numéro « 570 » relevé par l’IA a été exclu car il figure en réalité sur l’onglet B sous-jacent (recto, ligne 1, Bouffé le jeune), visible par découpe de la page A. Vérifier « 509 » (noté « 503 » dans un premier relevé). Incertitudes maintenues : 132, 140, 225, 449, 552.</note>
+            </cell>
+          </row>
+
+          <row n="02" xml:id="A_r_02" role="data">
+            <cell role="ville"><placeName ref="#rouen"><choice><orig>Rouën</orig><reg>Rouen</reg></choice></placeName></cell>
+            <cell role="correspondant">
+              <persName ref="#augrau_pere"><choice><abbr>M<hi rend="sup">r</hi>.</abbr><expan>Monsieur</expan></choice> Augrau <choice><orig>Pere</orig><reg>père</reg></choice></persName>
+              <note type="critique" resp="#HG">IA : « Augran » → corrigé en « Augrau » ; tréma décalé sur le manuscrit.</note>
+            </cell>
+            <cell role="folios">
+              <choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f017">17</ref>. <ref target="#f209">209</ref>. <ref target="#f275">275</ref>. <ref target="#f539"><unclear cert="medium" reason="encre_pale">539</unclear></ref>. <ref target="#f566">566</ref>. <ref target="#f642">642</ref>.
+            </cell>
+          </row>
+
+          <row n="03" xml:id="A_r_03" role="data" rend="raturee">
+            <cell role="ville"><del rend="strikethrough"><placeName ref="#rouen"><choice><orig>Rouën</orig><reg>Rouen</reg></choice></placeName></del></cell>
+            <cell role="correspondant">
+              <del rend="strikethrough"><persName ref="#hellot_fils"><choice><abbr>M<hi rend="sup">r</hi>.</abbr><expan>Monsieur</expan></choice> <choice><orig>hellot</orig><reg>Hellot</reg></choice> fils</persName></del>
+              <note type="critique" resp="#HG">Ligne entièrement barrée d’un trait horizontal continu. IA : « bellet » → corrigé en « hellot ».</note>
+            </cell>
+            <cell role="folios"><del rend="strikethrough"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f017">17</ref>. <ref target="#f029">29</ref>.</del></cell>
+          </row>
+
+          <row n="04" xml:id="A_r_04" role="data">
+            <cell role="ville"><placeName ref="#lisieux">Lisieux</placeName></cell>
+            <cell role="correspondant"><persName ref="#lebas_despreaux"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> Lebas Despreaux</persName></cell>
+            <cell role="folios"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f156">156</ref>.</cell>
+          </row>
+
+          <row n="05" xml:id="A_r_05" role="data">
+            <cell role="ville"><placeName ref="#vimoutiers">Vimoutiers</placeName></cell>
+            <cell role="correspondant">
+              <persName ref="#beaupre_roquelle"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> Beaupré de la <choice><orig>roquelle</orig><reg>Roquelle</reg></choice></persName>
+              <note type="critique" resp="#HG">Doublon avec l’onglet B recto (ligne 9), qui reprend le f° 156.</note>
+            </cell>
+            <cell role="folios"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f156">156</ref>.</cell>
+          </row>
+
+          <row n="06" xml:id="A_r_06" role="data">
+            <cell role="ville"><placeName ref="#memel"><choice><orig>memel</orig><reg>Memel (Klaipėda)</reg></choice></placeName></cell>
+            <cell role="correspondant">
+              <persName ref="#jnf_albert"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> <choice><abbr>J<hi rend="sup">n</hi></abbr><expan>Jean</expan></choice> <choice><abbr>fred:</abbr><expan>Frédéric</expan></choice> <choice><orig>albert</orig><reg>Albert</reg></choice></persName>
+              <note type="critique" resp="#HG">IA : « fréd: » → corrigé sans accent « fred: ». Encre pâle sur la ville et le nom.</note>
+            </cell>
+            <cell role="folios"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f171">171</ref>.</cell>
+          </row>
+
+          <row n="07" xml:id="A_r_07" role="data">
+            <cell role="ville"><placeName ref="#rouen"><choice><orig>Roüen</orig><reg>Rouen</reg></choice></placeName></cell>
+            <cell role="correspondant"><persName ref="#jb_asselin"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> <choice><abbr>J<hi rend="sup">n</hi></abbr><expan>Jean</expan></choice> <choice><abbr>b<hi rend="sup">te</hi></abbr><expan>Baptiste</expan></choice> Asselin</persName></cell>
+            <cell role="folios">
+              <choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f268">268</ref>. <ref target="#f294">294</ref>. <ref target="#f331">331</ref>. <ref target="#f367">367</ref>. <ref target="#f373">373</ref>. <ref target="#f376">376</ref>. <ref target="#f422">422</ref>. <ref target="#f632"><unclear cert="medium" reason="tache_surcharge">632</unclear></ref>.
+              <note type="critique" resp="#HG">Second rang ajouté (422, 632) ; 632 taché/surchargé, incertitude maintenue.</note>
+            </cell>
+          </row>
+
+          <row n="08" xml:id="A_r_08" role="data">
+            <cell role="ville"><placeName ref="#rouen"><choice><orig>Roüen</orig><reg>Rouen</reg></choice></placeName></cell>
+            <cell role="correspondant"><orgName ref="#achard_freres"><choice><abbr>M<hi rend="sup">rs</hi></abbr><expan>Messieurs</expan></choice> Achard <choice><orig>freres</orig><reg>frères</reg></choice></orgName></cell>
+            <cell role="folios">
+              <choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f275">275</ref>. <ref target="#f309">309</ref>. <ref target="#f422">422</ref>. <ref target="#f461">461</ref>. <ref target="#f586">586</ref>. <ref target="#f609"><unclear cert="medium" reason="lecture_incertaine">609</unclear></ref>.
+              <note type="critique" resp="#HG">609 ou 605 selon le tracé ; incertitude maintenue.</note>
+            </cell>
+          </row>
+
+          <row n="09" xml:id="A_r_09" role="data">
+            <cell role="ville"><placeName ref="#deville">Deville</placeName></cell>
+            <cell role="correspondant"><persName ref="#aufrye"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> <choice><orig>aufrye</orig><reg>Aufrye</reg></choice></persName></cell>
+            <cell role="folios">
+              <choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f368">368</ref>.
+              <note type="critique" resp="#HG">Homonymie à vérifier : Déville-lès-Rouen probable plutôt que Deville (Ardennes).</note>
+            </cell>
+          </row>
+
+          <row n="10" xml:id="A_r_10" role="data" rend="raturee">
+            <cell role="ville"><del rend="caviardage"><placeName ref="#lisbonne">Lisbonne</placeName></del></cell>
+            <cell role="correspondant">
+              <del rend="caviardage"><persName ref="#bendeyra"><choice><abbr>M.</abbr><expan>Monsieur</expan></choice> Jacinthe <unclear cert="low" reason="caviardage"><choice><abbr>fernd.</abbr><expan>Fernandes</expan></choice></unclear> Bendeyra</persName></del>
+              <note type="critique" resp="#HG">Ligne entièrement caviardée. IA incapable de lire sous la rature hormis « Lisbonne » ; transcription manuelle (cf. onglet B recto, f° 380).</note>
+            </cell>
+            <cell role="folios"><del rend="caviardage"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f380">380</ref>.</del></cell>
+          </row>
+
+          <row n="11" xml:id="A_r_11" role="data">
+            <cell role="ville"><placeName ref="#paris"><choice><orig>Paris.</orig><reg>Paris</reg></choice></placeName></cell>
+            <cell role="correspondant"><orgName ref="#postes_paris"><choice><abbr>M<hi rend="sup">rs</hi></abbr><expan>Messieurs</expan></choice> Les Administrateurs des postes</orgName></cell>
+            <cell role="folios"><choice><abbr>f<hi rend="sup">o</hi></abbr><expan>folio</expan></choice> <ref target="#f406">406</ref>.</cell>
+          </row>
+
+          <row n="12" xml:id="A_r_12" role="data">
+            <cell role="ville"><placeName ref="#le_havre"><choice><orig>Havre</orig><reg>Le Havre</reg></choice></placeName></cell>
+            <cell role="correspondant">
+              <orgName ref="#ronus_cie"><choice><abbr>M<hi rend="sup">rs</hi></abbr><expan>Messieurs</expan></choice> Amet Ronus &amp; <choice><abbr>C<hi rend="sup">ie</hi></abbr><expan>Compagnie</expan></choice></orgName>
+              <note type="critique" resp="#HG">IA : « Ancn. Rous &amp; Cie » → corrigé en « Amet Ronus &amp; Cie ».</note>
+            </cell>
+            <cell role="folios">
+              <ref target="#f656"><unclear cert="medium" reason="encre_pale">656</unclear></ref>.
+              <note type="critique" resp="#HG">Absence de « f° » dans l’original ; incertitude maintenue (656 ou 636).</note>
+            </cell>
+          </row>
+        </table>
+      </div>
+    </body>
+  </text>
+</TEI>
